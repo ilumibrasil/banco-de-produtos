@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banco de Produtos ILUMI</title>
+<meta http-equiv="Cache-Control" content="no-cache">
+<style>
+  html,body{margin:0;height:100%;background:#073112;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .ld{height:100%;display:grid;place-items:center;text-align:center}
+  .ld b{display:block;font-size:28px;letter-spacing:.08em;font-weight:800}
+  .ld span{display:block;margin-top:10px;font-size:14px;opacity:.75}
+  .ld i{display:block;width:34px;height:34px;margin:22px auto 0;border:3px solid rgba(255,255,255,.25);border-top-color:#25AE13;border-radius:50%;animation:g 0.9s linear infinite}
+  @keyframes g{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.ld i{animation:none}}
+</style>
+</head>
+<body>
+<div class="ld" role="status"><div><b>ILUMI</b><span>Carregando o Banco de Produtos…</span><i></i></div></div>
+<script>
+/*
+  Banco de Produtos ILUMI — página "ponte".
+  O conteúdo do site vem do repositório no GitHub (gmendes099/BANCO-DE-PRODUTOS-ILUMI).
+  Este arquivo fica no servidor do site da ILUMI e NÃO precisa ser trocado de novo:
+  toda atualização feita no GitHub (pelo painel ou pelo Claude) aparece aqui sozinha.
+*/
+(function () {
+  var REPO = 'gmendes099/BANCO-DE-PRODUTOS-ILUMI';
+  var FONTES = [
+    'https://raw.githubusercontent.com/' + REPO + '/main/index.html',
+    'https://gmendes099.github.io/BANCO-DE-PRODUTOS-ILUMI/index.html'
+  ];
+  var v = Math.floor(Date.now() / 60000); // renova a cada minuto
+  function tenta(i) {
+    if (i >= FONTES.length) {
+      document.querySelector('.ld span').textContent = 'Não foi possível carregar o catálogo. Confira a internet e recarregue a página.';
+      document.querySelector('.ld i').style.display = 'none';
+      return;
+    }
+    fetch(FONTES[i] + '?v=' + v, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (html) {
+        if (html.indexOf('__BP_GZ') < 0) throw new Error('conteúdo inválido');
+        window.__BP_GH = 1; // o painel salva no GitHub
+        document.open(); document.write(html); document.close();
+      })
+      .catch(function () { tenta(i + 1); });
+  }
+  tenta(0);
+})();
+</script>
+</body>
+</html>

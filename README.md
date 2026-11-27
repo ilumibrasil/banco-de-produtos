@@ -211,3 +211,13 @@ Navegadores suportados: Chrome, Edge, Safari e Firefox atuais (precisa de `Compr
 - Separar os dados (`dados.json`) do HTML e carregá-los com `fetch`, para commits menores e diffs legíveis.
 - Separar o `app.js` em módulos (ES modules + um bundler como esbuild ou Vite). O `montar.py` passaria a usar o bundle.
 - Hospedar as fotos no próprio repositório ou numa CDN: o Google Drive pode limitar acessos em picos.
+
+## 10. Endereço do site da ILUMI (sem "github" no endereço)
+
+O visitante acessa o site pelo endereço da ILUMI, não pelo `github.io`. No servidor do WordPress, a pasta do Banco de Produtos tem só o arquivo `servidor-ilumi/index.html` deste repositório (a "página ponte"). Ela:
+
+1. busca o `index.html` deste repositório (`raw.githubusercontent.com`, com o GitHub Pages como reserva);
+2. troca a si mesma por ele com `document.write`, mantendo o endereço da ILUMI na barra do navegador;
+3. marca `window.__BP_GH = 1`, para o painel salvar no GitHub (`ghPublish`) mesmo fora do `github.io`.
+
+A ponte **não precisa ser trocada de novo**: qualquer commit no `index.html` daqui aparece no site em poucos minutos. Se existir um `salvar.php` na pasta, ele é ignorado (o modo GitHub tem prioridade).

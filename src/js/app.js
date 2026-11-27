@@ -3567,11 +3567,11 @@
     var g = D && D.gh;
     if (!g || !g.o || !g.r) return null;
     var h = location.hostname.toLowerCase();
-    if (/\.github\.io$/.test(h) || (g.dom && h === String(g.dom).toLowerCase())) return g;
+    if (window.__BP_GH || /\.github\.io$/.test(h) || (g.dom && h === String(g.dom).toLowerCase())) return g;
     return null;
   }
   function ghOn() {
-    return !ART && !SRV.ok && /^https?:$/.test(location.protocol) && !!ghCfg();
+    return !ART && /^https?:$/.test(location.protocol) && !!ghCfg();
   }
   function ghTok() {
     try {
@@ -3811,8 +3811,8 @@
   }
   function publish(msg, hash, files) {
     if (!ADMIN) return Promise.resolve(false);
-    if (!ART && SRV.ok) return srvPublish(msg, hash, files);
     if (ghOn()) return ghPublish(msg, hash, files);
+    if (!ART && SRV.ok) return srvPublish(msg, hash, files);
     var hasF = files && Object.keys(files).length;
     if (!ART) {
       /* arquivo aberto fora do claude.ai: aplica aqui e baixa o HTML atualizado */
