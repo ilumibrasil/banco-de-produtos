@@ -1327,6 +1327,9 @@
       withCert = P.filter(function (p) {
         return p.cs === "link";
       }).length;
+    var heroP = (pop.list || []).filter(function (p) {
+      return p.i;
+    })[0];
     var lines = LINHAS.map(function (l) {
       return lineTile(l.n, l.c, null, lineImg(l.n), "#/catalogo?linha=" + encodeURIComponent(l.n));
     }).join("");
@@ -1361,21 +1364,33 @@
           " itens de brinde, display e PDV</span></span></a>",
       );
     $("#app").innerHTML =
-      '<section class="hero" style="' +
+      '<section class="hero hero-ns" style="' +
       esc(heroStyle()) +
       '">' +
       (heroCfg().marca === false ? "" : '<span class="wm" aria-hidden="true" translate="no">ILUMI</span>') +
-      "<div>" +
-      "<h1>Foto, certificado e ficha de cada produto.</h1>" +
+      '<div class="hn-l">' +
+      (pdf
+        ? '<a class="hn-badge" href="#/marketing"><span>NOVO</span>' + esc(pdf.t ? "Catálogo de Produtos 2026 em PDF" : "Catálogo em PDF") + " →</a>"
+        : "") +
+      '<h1>Foto, certificado e ficha de cada <span class="hn-acc">produto.</span></h1>' +
       '<p class="lead">Busque pelo código, nome ou linha e monte a seleção para enviar ao cliente.</p>' +
       '<div class="hsearch" role="search">' +
-      ic("search") +
-      '<label class="sr" for="hq">Buscar produto</label><input id="hq" type="search" autocomplete="off" placeholder="Ex.: 87120, tomada 20A, Vivaz" enterkeyhint="search" value="' +
+      '<label class="sr" for="hq">Buscar produto</label><input id="hq" type="search" autocomplete="off" placeholder="Nome ou código do produto (ex.: 87120)" enterkeyhint="search" value="' +
       esc(S.q) +
-      '"><div class="sugg" id="sugg" role="listbox" hidden></div></div></div>' +
-      '<div class="stats"><div class="stat"><b>' +
-      P.length.toLocaleString("pt-BR") +
-      "</b><span>produtos ativos no catálogo</span></div></div></section>" +
+      '"><button type="button" class="hn-go" data-act="goq">Buscar</button><div class="sugg" id="sugg" role="listbox" hidden></div></div></div>' +
+      (heroP
+        ? '<div class="hn-r"><button type="button" class="hn-img" data-act="open" data-c="' +
+          esc(heroP.c) +
+          '" aria-label="Abrir ' +
+          esc(heroP.n) +
+          '">' +
+          imgHtml(heroP) +
+          '</button><div class="hn-seal">' +
+          '<span class="hn-ic">' +
+          ic("cert") +
+          '</span><span><b>Certificados INMETRO</b><br>e ficha técnica de cada produto</span></div></div>'
+        : "") +
+      "</section>" +
       '<section class="sec"><div class="sec-h"><h2>Produtos mais procurados</h2><a class="link" href="#/catalogo">Ver catálogo completo</a></div><div class="rail">' +
       pop.list.map(card).join("") +
       "</div></section>" +
@@ -1440,9 +1455,7 @@
       '<footer class="foot"><img class="logo-c" src="' +
       LOGO +
       '" alt="ILUMI"><span class="num">' +
-      P.length.toLocaleString("pt-BR") +
-      " produtos" +
-      (d ? " · atualizado em " + d : "") +
+      (d ? "Atualizado em " + d : "") +
       "</span></footer>"
     );
   }

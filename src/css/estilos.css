@@ -4339,25 +4339,200 @@ html body .card .code {
   border-radius: 999px;
 }
 
-/* ---------- rodapé com "ilumi" gigante ---------- */
+/* ---------- rodapé ---------- */
 .foot {
-  position: relative;
-  overflow: hidden;
   border-top: 1px solid var(--ns-dark-line);
-  padding-bottom: clamp(90px, 16vw, 220px);
 }
-.foot::after {
-  content: "ilumi";
+
+/* ---------- topo da página inicial no estilo do novo site ---------- */
+html body .hero.hero-ns {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: clamp(40px, 7vw, 96px) 0 clamp(32px, 5vw, 72px);
+  margin-top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+.hero.hero-ns::before,
+.hero.hero-ns .wm {
+  display: none;
+}
+.hn-l {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-width: 0;
+}
+.hn-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 7px;
+  border: 1px solid var(--ns-dark-line);
+  border-radius: 999px;
+  font-size: 14px;
+  color: #e6f2ea;
+  text-decoration: none;
+  background: rgba(10, 40, 26, 0.5);
+}
+.hn-badge span {
+  background: var(--ns-accent);
+  color: var(--ns-on-accent);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.hn-badge:hover {
+  border-color: var(--ns-accent);
+}
+html body .hero.hero-ns h1 {
+  margin: 0;
+  font-size: clamp(42px, 6.4vw, 92px);
+  line-height: 0.95;
+  max-width: 14ch;
+}
+.hn-acc {
+  color: var(--ns-accent);
+}
+html body .hero.hero-ns .lead {
+  margin: 0;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.55;
+  color: var(--ns-sub-dark);
+  max-width: 34em;
+}
+.hero.hero-ns .hsearch {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  max-width: 580px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.7);
+}
+.hero.hero-ns .hsearch:focus-within {
+  box-shadow: 0 0 0 3px var(--ns-accent);
+}
+.hero.hero-ns .hsearch input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 54px;
+  border-radius: 999px;
+  padding: 0 20px;
+  box-shadow: none;
+  font-size: 16px;
+}
+.hero.hero-ns .hsearch input:focus {
+  box-shadow: none;
+}
+.hn-go {
+  flex: none;
+  min-height: 54px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ns-dark);
+  color: #fff;
+  font: 700 16px var(--f-body);
+  cursor: pointer;
+}
+.hn-go:hover {
+  background: #0b2e1e;
+}
+.hero.hero-ns .sugg {
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+}
+.hn-r {
+  position: relative;
+  min-width: 0;
+}
+.hn-img {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 32px;
+  background: #fff;
+  border: 1px solid var(--ns-dark-line);
+  overflow: hidden;
+  cursor: pointer;
+  padding: 8%;
+}
+.hn-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hn-img:hover img {
+  transform: scale(1.04);
+}
+.hn-img:focus-visible {
+  outline: 3px solid var(--ns-accent);
+  outline-offset: 3px;
+}
+.hn-seal {
   position: absolute;
-  left: 50%;
-  bottom: -0.2em;
-  transform: translateX(-50%);
-  font: 700 clamp(120px, 22vw, 300px)/0.78 var(--ns-head);
-  letter-spacing: -0.06em;
-  color: var(--ns-dark-2);
-  pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
+  left: -24px;
+  bottom: 32px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #fff;
+  color: var(--ns-ink);
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-size: 14px;
+  line-height: 1.35;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+.hn-ic {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--ns-accent);
+  color: var(--ns-on-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.hn-ic .i,
+.hn-ic svg {
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 860px) {
+  html body .hero.hero-ns {
+    grid-template-columns: 1fr;
+    padding-top: 36px;
+  }
+  .hn-r {
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .hn-seal {
+    left: 12px;
+    bottom: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .hn-go {
+    padding: 0 18px;
+  }
+  .hero.hero-ns .hsearch input {
+    padding: 0 14px;
+  }
 }
 
 @media (max-width: 640px) {
