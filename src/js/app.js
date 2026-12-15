@@ -387,7 +387,7 @@
       });
   }
   var PAGE_HEAD =
-    '<title>Banco de Produtos ILUMI</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">';
+    '<title>Banco de Produtos ILUMI</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">';
   var SKEL_OPEN =
     '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}</style></head><body>';
   var WA_PAIS = "55";
@@ -1327,9 +1327,6 @@
       withCert = P.filter(function (p) {
         return p.cs === "link";
       }).length;
-    var heroP = (pop.list || []).filter(function (p) {
-      return p.i;
-    })[0];
     var lines = LINHAS.map(function (l) {
       return lineTile(l.n, l.c, null, lineImg(l.n), "#/catalogo?linha=" + encodeURIComponent(l.n));
     }).join("");
@@ -1364,33 +1361,7 @@
           " itens de brinde, display e PDV</span></span></a>",
       );
     $("#app").innerHTML =
-      '<section class="hero hero-ns" style="' +
-      esc(heroStyle()) +
-      '">' +
-      (heroCfg().marca === false ? "" : '<span class="wm" aria-hidden="true" translate="no">ILUMI</span>') +
-      '<div class="hn-l">' +
-      (pdf
-        ? '<a class="hn-badge" href="#/marketing"><span>NOVO</span>' + esc(pdf.t ? "Catálogo de Produtos 2026 em PDF" : "Catálogo em PDF") + " →</a>"
-        : "") +
-      '<h1>Foto, certificado e ficha de cada <span class="hn-acc">produto.</span></h1>' +
-      '<p class="lead">Busque pelo código, nome ou linha e monte a seleção para enviar ao cliente.</p>' +
-      '<div class="hsearch" role="search">' +
-      '<label class="sr" for="hq">Buscar produto</label><input id="hq" type="search" autocomplete="off" placeholder="Nome ou código do produto (ex.: 87120)" enterkeyhint="search" value="' +
-      esc(S.q) +
-      '"><button type="button" class="hn-go" data-act="goq">Buscar</button><div class="sugg" id="sugg" role="listbox" hidden></div></div></div>' +
-      (heroP
-        ? '<div class="hn-r"><button type="button" class="hn-img" data-act="open" data-c="' +
-          esc(heroP.c) +
-          '" aria-label="Abrir ' +
-          esc(heroP.n) +
-          '">' +
-          imgHtml(heroP) +
-          '</button><div class="hn-seal">' +
-          '<span class="hn-ic">' +
-          ic("cert") +
-          '</span><span><b>Certificados INMETRO</b><br>e ficha técnica de cada produto</span></div></div>'
-        : "") +
-      "</section>" +
+      heroBanner() +
       '<section class="sec"><div class="sec-h"><h2>Produtos mais procurados</h2><a class="link" href="#/catalogo">Ver catálogo completo</a></div><div class="rail">' +
       pop.list.map(card).join("") +
       "</div></section>" +
@@ -1426,6 +1397,156 @@
         : "") +
       footer();
     bindHeroSearch();
+    bindHeroSlider();
+  }
+  /* Banner do início no padrão do novo site ILUMI (fotos das linhas do site novo) */
+  var HB_BASE = "https://raw.githubusercontent.com/ilumibrasil/site-ilumi/d9b21c3633d474e8c20528e8f8a5ae6cf16949d5/novo/assets/linhas/";
+  var HB_LINHAS = [
+    ["i9", "I9"],
+    ["slim", "Slim"],
+    ["lev", "Lev"],
+    ["vivaz", "Vivaz"],
+    ["stylus", "Stylus"],
+    ["safira", "Safira"],
+    ["sobrepor", "Sobrepor"],
+  ];
+  var HB_T = null;
+  function heroBanner() {
+    var seta =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+    var lupa =
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>';
+    return (
+      '<section class="hero hb" aria-label="Apresentação"><div class="hs-w" aria-hidden="true">' +
+      HB_LINHAS.map(function (l, i) {
+        return (
+          '<figure class="hs' +
+          (i ? "" : " on") +
+          '" data-i="' +
+          i +
+          '"><picture><source media="(max-width:700px)" srcset="' +
+          HB_BASE +
+          "painel-" +
+          l[0] +
+          '.jpg"><img src="' +
+          HB_BASE +
+          "linha-" +
+          l[0] +
+          '-1440.jpg" srcset="' +
+          HB_BASE +
+          "linha-" +
+          l[0] +
+          "-1440.jpg 1440w, " +
+          HB_BASE +
+          "linha-" +
+          l[0] +
+          '.jpg 2880w" sizes="100vw" alt="" ' +
+          (i ? 'loading="lazy" ' : 'fetchpriority="high" ') +
+          'decoding="async"></picture></figure>'
+        );
+      }).join("") +
+      '</div><div class="hero-veu"></div>' +
+      '<div class="hb-c"><p class="olho">ILUMI · desde 1998</p>' +
+      "<h1>Material elétrico que conecta inovação e qualidade.</h1>" +
+      '<p class="lead">Há mais de 28 anos desenvolvendo soluções que fazem parte do dia a dia dos brasileiros.</p>' +
+      '<div class="hero-cta"><a class="hb-btn hb-pri" href="#/catalogo">Conheça nossos produtos</a><a class="hb-btn hb-vidro" href="https://ilumibrasil.github.io/site-ilumi/sobre/" target="_blank" rel="noopener">Conheça a ILUMI</a></div></div>' +
+      '<div class="hero-pe"><div class="hs-legs">' +
+      HB_LINHAS.map(function (l, i) {
+        return (
+          '<a class="hs-leg' +
+          (i ? "" : " on") +
+          '" data-i="' +
+          i +
+          '" href="#/catalogo?g=' +
+          l[0] +
+          '"' +
+          (i ? ' tabindex="-1"' : "") +
+          ">Linha " +
+          l[1] +
+          " " +
+          seta +
+          "</a>"
+        );
+      }).join("") +
+      '</div><div class="hs-dots">' +
+      HB_LINHAS.map(function (l, i) {
+        return (
+          '<button type="button" class="hs-dot" data-ir="' +
+          i +
+          '" aria-label="Mostrar linha ' +
+          l[1] +
+          '"' +
+          (i ? "" : ' aria-current="true"') +
+          "></button>"
+        );
+      }).join("") +
+      '<button type="button" class="hs-pausa" aria-label="Pausar apresentação" aria-pressed="false"><i></i><i></i></button></div></div></section>' +
+      '<section class="achar"><div class="achar-box"><h2>Encontre seu produto</h2><p>Busque pelo código, nome, linha ou característica, como “20 A” ou “2P+T”.</p>' +
+      '<div class="busca-g" role="search"><span class="bg-ic">' +
+      lupa +
+      '</span><label class="sr" for="hq">Buscar produto</label><input id="hq" type="search" autocomplete="off" placeholder="Ex.: 12300, tomada 20 A, linha Lev" enterkeyhint="search" value="' +
+      esc(S.q) +
+      '"><button type="button" class="hb-btn hb-pri hb-buscar" data-act="goq">Buscar</button><div class="sugg" id="sugg" role="listbox" hidden></div></div></div></section>'
+    );
+  }
+  function bindHeroSlider() {
+    if (HB_T) {
+      clearInterval(HB_T);
+      HB_T = null;
+    }
+    var hero = $(".hb");
+    if (!hero) return;
+    var sl = $$(".hs", hero),
+      legs = $$(".hs-leg", hero),
+      dots = $$(".hs-dot", hero),
+      pausa = $(".hs-pausa", hero),
+      cur = 0,
+      parado = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function mostra(n) {
+      cur = (n + sl.length) % sl.length;
+      sl.forEach(function (f, i) {
+        f.classList.toggle("on", i === cur);
+      });
+      legs.forEach(function (a, i) {
+        a.classList.toggle("on", i === cur);
+        if (i === cur) a.removeAttribute("tabindex");
+        else a.setAttribute("tabindex", "-1");
+      });
+      dots.forEach(function (d, i) {
+        if (i === cur) d.setAttribute("aria-current", "true");
+        else d.removeAttribute("aria-current");
+      });
+    }
+    function liga() {
+      if (HB_T) clearInterval(HB_T);
+      HB_T = setInterval(function () {
+        if (!document.body.contains(hero)) {
+          clearInterval(HB_T);
+          HB_T = null;
+          return;
+        }
+        if (!document.hidden) mostra(cur + 1);
+      }, 6000);
+    }
+    dots.forEach(function (d) {
+      d.addEventListener("click", function () {
+        mostra(+d.getAttribute("data-ir"));
+        if (!parado) liga();
+      });
+    });
+    function setPausa(v) {
+      parado = v;
+      pausa.setAttribute("aria-pressed", v ? "true" : "false");
+      pausa.setAttribute("aria-label", v ? "Continuar apresentação" : "Pausar apresentação");
+      if (v) {
+        clearInterval(HB_T);
+        HB_T = null;
+      } else liga();
+    }
+    pausa.addEventListener("click", function () {
+      setPausa(!parado);
+    });
+    setPausa(parado);
   }
   function heroCfg() {
     return D.hero || {};
