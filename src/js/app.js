@@ -1447,8 +1447,8 @@
       }).join("") +
       '</div><div class="hero-veu"></div>' +
       '<div class="hb-c"><p class="olho">ILUMI · desde 1998</p>' +
-      "<h1>Material elétrico que conecta inovação e qualidade.</h1>" +
-      '<p class="lead">Há mais de 28 anos desenvolvendo soluções que fazem parte do dia a dia dos brasileiros.</p>' +
+      "<h1>Foto, certificado e ficha de cada produto.</h1>" +
+      '<p class="lead">Busque pelo código, nome ou linha e monte a seleção para enviar ao cliente.</p>' +
       '<div class="hero-cta"><a class="hb-btn hb-pri" href="#/catalogo">Conheça nossos produtos</a><a class="hb-btn hb-vidro" href="https://ilumibrasil.github.io/site-ilumi/sobre/" target="_blank" rel="noopener">Conheça a ILUMI</a></div></div>' +
       '<div class="hero-pe"><div class="hs-legs">' +
       HB_LINHAS.map(function (l, i) {
