@@ -387,7 +387,7 @@
       });
   }
   var PAGE_HEAD =
-    '<title>Banco de Produtos ILUMI</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">';
+    '<title>Banco de Produtos ILUMI</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">';
   var SKEL_OPEN =
     '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}</style></head><body>';
   var WA_PAIS = "55";
@@ -5325,6 +5325,8 @@
     Raleway: "400;500;600;700;800;900",
     "Nunito Sans": "400;600;700;800;900",
     "Work Sans": "400;500;600;700;800;900",
+    "Space Grotesk": "500;600;700",
+    Inter: "400;500;600;700",
     "DM Sans": "400;500;600;700;800;900",
     Archivo: "400;500;600;700;800;900",
     Outfit: "400;500;600;700;800;900",
@@ -11175,7 +11177,7 @@
 
   var PUBLICO = false;
   var SITE_HEAD =
-    '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="theme-color" content="#073112"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
+    '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="theme-color" content="#031A10"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
     PAGE_HEAD +
     "</head><body>";
 

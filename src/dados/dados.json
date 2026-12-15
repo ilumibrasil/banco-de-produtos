@@ -101771,20 +101771,20 @@
   }
  ],
  "tema": {
-  "bg": "#073112",
+  "bg": "#031A10",
   "texto": "",
   "card": "#FFFFFF",
   "cardTexto": "#111915",
-  "destaque": "#25AE13",
-  "fTit": "SF Pro (Apple)",
-  "fTxt": "SF Pro (Apple)",
-  "peso": 600,
+  "destaque": "#00B25A",
+  "fTit": "Space Grotesk",
+  "fTxt": "Inter",
+  "peso": 700,
   "tam": 15,
-  "raio": 18
+  "raio": 24
  },
  "hero": {
-  "c1": "#1A7043",
-  "c2": "#0F4A2B",
+  "c1": "#031A10",
+  "c2": "#0B2E1E",
   "esc": 0.45,
   "marca": true,
   "img": ""

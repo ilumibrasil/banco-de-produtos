@@ -4064,3 +4064,321 @@ html {
     top: 7px;
   }
 }
+
+/* =====================================================================
+   VISUAL "NOVO SITE ILUMI" (dez/2026)
+   Só aparência: cores, fontes, cantos, pílulas e brilho verde.
+   Nenhuma função depende destas regras.
+   ===================================================================== */
+:root {
+  --ns-dark: #031a10;
+  --ns-dark-2: #0b2e1e;
+  --ns-dark-line: #1e3b2c;
+  --ns-accent: #00b25a;
+  --ns-on-accent: #03170d;
+  --ns-mint: #e9f2ec;
+  --ns-mint-2: #dcefe3;
+  --ns-light-line: #dce8e0;
+  --ns-ink: #0d1f16;
+  --ns-sub: #3e5a4b;
+  --ns-sub-dark: #9db8a8;
+  --ns-link: #00733c;
+  --ns-head: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --deep: var(--ns-dark);
+  --deep-2: var(--ns-dark-2);
+  --r-lg: 32px;
+  --shadow: 0 24px 48px -28px rgba(3, 26, 16, 0.65);
+}
+html body {
+  background-color: var(--ns-dark);
+}
+/* brilho verde de fundo, como no novo site */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(760px 620px at 100% 8%, rgba(0, 178, 90, 0.16), transparent 70%),
+    radial-gradient(640px 520px at 0% 100%, rgba(0, 178, 90, 0.07), transparent 70%);
+  pointer-events: none;
+}
+#root {
+  position: relative;
+  z-index: 1;
+}
+h1,
+h2,
+h3,
+.sec-h h2 {
+  font-family: var(--ns-head);
+  letter-spacing: -0.03em;
+}
+
+/* ---------- topo: menu em pílula ---------- */
+.top {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 0;
+  padding: 12px 16px 0;
+}
+.top.scrolled {
+  border-color: transparent;
+}
+.top-in {
+  max-width: 1280px;
+  border: 1px solid var(--ns-dark-line);
+  border-radius: 999px;
+  background: rgba(10, 40, 26, 0.78);
+  backdrop-filter: saturate(1.4) blur(16px);
+  -webkit-backdrop-filter: saturate(1.4) blur(16px);
+  padding: 0 8px 0 22px;
+  height: 64px;
+}
+.top nav a {
+  color: #c9ddd0;
+  font-weight: 500;
+  font-size: 14.5px;
+}
+.top nav a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+html body .top nav a[aria-current="page"] {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+.top nav a.adm {
+  color: var(--ns-sub-dark);
+}
+.brand span {
+  color: var(--ns-sub-dark);
+  border-left-color: var(--ns-dark-line);
+}
+.tsearch input {
+  border: 0;
+  background: #fff;
+  color: var(--ns-ink);
+  height: 46px;
+}
+.tsearch input:focus {
+  box-shadow: 0 0 0 3px var(--ns-accent);
+}
+html body .selpill {
+  background: var(--ns-accent);
+  color: var(--ns-on-accent);
+  border: 0;
+  font-weight: 700;
+  height: 46px;
+}
+html body .selpill b,
+html body .selpill b.zero {
+  background: var(--ns-on-accent);
+  color: #fff;
+}
+.admicon {
+  background: var(--ns-dark-2);
+  color: #e6f2ea;
+  border: 1px solid var(--ns-dark-line);
+}
+
+/* ---------- largura do conteúdo alinhada ao menu ---------- */
+main {
+  max-width: 1280px;
+}
+@media (min-width: 900px) {
+  main {
+    padding-inline: 32px;
+  }
+}
+
+/* ---------- botões em pílula ---------- */
+.btn {
+  border-radius: 999px;
+  font-weight: 700;
+}
+.btn-p,
+html body .btn-p {
+  background: var(--ns-accent);
+  color: var(--ns-on-accent);
+  border-color: var(--ns-accent);
+}
+.btn-p:hover {
+  background: #14c46a;
+}
+.btn-p .i,
+.btn-p svg {
+  color: var(--ns-on-accent);
+}
+
+/* ---------- início ---------- */
+.hero {
+  background: radial-gradient(120% 140% at 85% 0%, var(--deep-2), var(--deep) 62%);
+  border: 1px solid var(--ns-dark-line);
+  border-radius: 36px;
+  color: #fff;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(560px 460px at 92% 0%, rgba(0, 178, 90, 0.3), transparent 72%);
+  pointer-events: none;
+}
+.hero .wm {
+  font-family: var(--ns-head);
+  opacity: 0.04;
+}
+.hero h1 {
+  font-size: clamp(38px, 6vw, 84px);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+.hero .lead {
+  color: var(--ns-sub-dark);
+  opacity: 1;
+  font-size: 18px;
+}
+.hsearch input,
+.hero input[type="search"] {
+  border-radius: 999px;
+}
+
+/* ---------- títulos de seção ---------- */
+.sec-h h2 {
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1;
+}
+.sec-h a,
+.link {
+  color: #3dd07a;
+}
+
+/* ---------- grupos (faixa de fotos) e filtros ---------- */
+.lx .lim {
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid var(--ns-dark-line);
+}
+html body .lx[aria-pressed="true"] .lim {
+  box-shadow: 0 0 0 3px var(--ns-accent);
+  border-color: var(--ns-accent);
+}
+.lx b {
+  font-family: var(--ns-head);
+}
+
+/* ---------- cards de produto ---------- */
+.card {
+  border-radius: 28px;
+  border: 1px solid var(--ns-light-line);
+  background: #fff;
+  padding: 12px 12px 4px;
+}
+.card .ph,
+.card .open > .ph {
+  border-radius: 20px;
+  background: var(--ns-mint);
+}
+.card .ph img {
+  mix-blend-mode: multiply;
+}
+html body .card .code {
+  align-self: flex-start;
+  display: inline-block;
+  background: var(--ns-dark);
+  color: #fff;
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.card .nm {
+  color: var(--ns-ink);
+}
+.card:hover {
+  border-color: var(--ns-accent);
+  box-shadow: 0 30px 50px -30px rgba(0, 178, 90, 0.55);
+}
+
+/* ---------- página do produto ---------- */
+.sheet {
+  border-radius: 36px;
+}
+.s-code {
+  color: var(--ns-link);
+  font-family: var(--ns-head);
+}
+.s-right h2,
+.sheet h2 {
+  font-family: var(--ns-head);
+  letter-spacing: -0.03em;
+}
+.matg > *,
+.mat {
+  border-radius: 20px;
+}
+
+/* ---------- treinamento, catálogo PDF, marketing ---------- */
+.mkc,
+.mpc {
+  border-radius: 28px;
+  overflow: hidden;
+}
+.mkcov {
+  border-radius: 24px;
+}
+
+/* ---------- barra da seleção ---------- */
+.selbar > * {
+  border-radius: 999px;
+}
+
+/* ---------- rodapé com "ilumi" gigante ---------- */
+.foot {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--ns-dark-line);
+  padding-bottom: clamp(90px, 16vw, 220px);
+}
+.foot::after {
+  content: "ilumi";
+  position: absolute;
+  left: 50%;
+  bottom: -0.2em;
+  transform: translateX(-50%);
+  font: 700 clamp(120px, 22vw, 300px)/0.78 var(--ns-head);
+  letter-spacing: -0.06em;
+  color: var(--ns-dark-2);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .top {
+    padding: 8px 8px 0;
+  }
+  .top-in {
+    padding: 0 6px 0 14px;
+    height: 56px;
+  }
+  html body .selpill {
+    height: 40px;
+  }
+  .hero {
+    border-radius: 28px;
+  }
+  .card {
+    border-radius: 22px;
+    padding: 8px 8px 2px;
+  }
+  .card .ph {
+    border-radius: 16px;
+  }
+}
