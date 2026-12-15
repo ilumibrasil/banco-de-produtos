@@ -13,7 +13,7 @@ O site é **um arquivo único** (CSS, dados e JavaScript dentro do `index.html`)
 ## 1. Estrutura
 
 ```
-banco-de-produtos-ilumi/
+banco-de-produtos/
 ├── README.md                ← este arquivo
 ├── src/
 │   ├── head.html            ← <head> da página (título, viewport, fontes)
