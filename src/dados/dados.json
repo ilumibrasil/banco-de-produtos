@@ -1,7 +1,7 @@
 {
  "v": 2,
  "meta": {
-  "atualizadoEm": "2026-12-15T14:59:05.000Z",
+  "atualizadoEm": "2026-12-16T18:23:14.000Z",
   "fonte": "LINK_PARA_FOTOS_E_CERTIFICADOS__version_1_.xlsx"
  },
  "campos": [
@@ -71122,7 +71122,7 @@
    "categoria": "Conjunto",
    "situacao": "Ativo",
    "unidade": "PC",
-   "desc": "Conjunto completo da linha Lev com interruptor simples 10 A e tomada 10 A, pronto para instalar com placa e mecanismo já montados. Reúne mais de uma função no mesmo ponto: interruptor simples, que liga e desliga um ponto de luz a partir de um único local e tomada, que alimenta eletrodomésticos e equipamentos no padrão brasileiro de plugues (NBR 14136). Possui certificado de conformidade (TÜV 23.0380) — confira a validade.",
+   "desc": "Conjunto completo da linha Lev com interruptor simples 10 A e tomada 10 A, pronto para instalar com placa e mecanismo já montados. Reúne mais de uma função no mesmo ponto: interruptor simples, que liga e desliga um ponto de luz a partir de um único local e tomada, que alimenta eletrodomésticos e equipamentos no padrão brasileiro de plugues (NBR 14136). Possui certificado de conformidade (TÜV 26.1596) — confira a validade.",
    "carac": "• Tomada 10 A: recebe plugues de pinos de 4,0 mm (a maioria dos eletrodomésticos)\n• Corrente nominal: 10 A\n• Tensão nominal: 250 V~\n• Cor: preta\n• Linha: Lev\n• Dimensões com embalagem: 195 x 110 x 40 mm\n• Peso líquido: 0,0688 kg\n• Código de barras (EAN): 7908237507954\n• Embalagem de transporte: caixa inner com 15 peças e caixa master com 180 peças",
    "aplic": "Salas, quartos, cozinhas, banheiros e áreas de serviço. Ideal para obras novas e reformas que pedem instalação rápida, sem montagem de peças.",
    "ficha": "",
@@ -99487,13 +99487,13 @@
   },
   {
    "c": "872004",
-   "url": "https://drive.google.com/file/d/1M3WPEQCI6DoZKqOP3JZfajmEFZh7_DH1/view?usp=sharing",
+   "url": "https://drive.google.com/file/d/110SGVGHpI483tdhzFYScVIJm0U3reJZb/view?usp=sharing",
    "obs": "",
-   "num": "TÜV 23.0380",
-   "rev": "01",
+   "num": "TÜV 26.1596",
+   "rev": "00",
    "norma": "Portaria INMETRO nº 28, de 21/01/2022; Portaria INMETRO nº 90, de 09/03/2022; Anexo B da Portaria Inmetro N.º 200 de 29 de abril de 2021",
-   "emi": "10/04/2023",
-   "val": "01/09/2026",
+   "emi": "27/10/2026",
+   "val": "06/04/2029",
    "dc": "Kit Interruptor Simples ou Paralelo 10A 250V~ e Tomada Fixa 2P+T 10A 250V~",
    "prod": "KIT – Interruptor e Tomada Fixa (Certificação de Conjunto de Objetos Certificados (Kit))"
   },
