@@ -391,6 +391,9 @@
   var SKEL_OPEN =
     '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}</style></head><body>';
   var WA_PAIS = "55";
+  /* Gerador de Artes: outro site (repositório gerador-de-arte). O endereço é completo porque o banco
+     também abre pelo domínio da ILUMI. ?p=CODIGO já abre com o produto escolhido. */
+  var GERADOR_URL = "https://ilumibrasil.github.io/gerador-de-arte/";
   var PESOS = { views: 1, searches: 2, downloads: 3, exports: 4 };
 
   /* ===================== util ===================== */
@@ -472,6 +475,7 @@
     cmp: '<path d="M4 6h7v13H4zM13 6h7v13h-7z"/><path d="M7.5 10v5M16.5 10v5"/>',
     cube: '<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
     edit: '<path d="M5 19h4L19 9l-4-4L5 15v4Z"/><path d="m13.5 6.5 4 4"/>',
+    arte: '<path d="M19 13.500V17a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h4"/><path d="M17 3.500l1.200 3.300 3.300 1.200-3.300 1.200L17 12.500l-1.200-3.300L12.500 8l3.300-1.200zM8 16h7"/>',
   };
   function ic(n, cls) {
     return '<svg class="i' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + "</svg>";
@@ -1258,6 +1262,9 @@
       '" alt="ILUMI"><span>Banco de<br>Produtos</span></a>' +
       '<nav aria-label="Principal"><a href="#/" data-nav="home">Início</a><a href="#/catalogo" data-nav="catalogo">Catálogo</a><a href="#/treinamento" data-nav="treinamento">Treinamento</a><a href="#/marketing" data-nav="marketing">Catálogo de Produtos PDF</a>' +
       (mpOn() || ADMIN ? '<a href="#/mktprod" data-nav="mktprod">Produtos de Marketing</a>' : "") +
+      '<a href="' +
+      GERADOR_URL +
+      '" target="_blank" rel="noopener">Gerador de Artes</a>' +
       (PUBLICO
         ? ""
         : '<a href="#/admin" data-nav="admin" class="adm">' +
@@ -1275,6 +1282,11 @@
       (mpOn() || ADMIN
         ? '<a class="admicon" href="#/mktprod" aria-label="Produtos de Marketing">' + ic("image") + "</a>"
         : "") +
+      '<a class="admicon" href="' +
+      GERADOR_URL +
+      '" target="_blank" rel="noopener" aria-label="Gerador de Artes">' +
+      ic("arte") +
+      "</a>" +
       (PUBLICO
         ? ""
         : '<a class="admicon" href="#/admin" aria-label="Painel administrativo">' +
@@ -1352,6 +1364,13 @@
           esc(pdf.t) +
           "</span></span></a>",
       );
+    mats.push(
+      '<a class="hm" href="' +
+        GERADOR_URL +
+        '" target="_blank" rel="noopener"><span class="hm-img sq hm-arte">' +
+        ic("arte") +
+        '</span><span class="hm-t"><b>Gerador de Artes</b><span>Crie artes com o seu contato para WhatsApp, feed e Stories</span></span></a>',
+    );
     if (typeof mpList === "function" && mpOn() && mpList().length)
       mats.push(
         '<a class="hm" href="#/mktprod"><span class="hm-img sq">' +
@@ -2074,6 +2093,15 @@
       '">' +
       (sel ? ic("check") + "Selecionado" : ic("plus") + "Selecionar") +
       "</button>" +
+      (isActive(p) && p.i /* o gerador só traz produtos ativos e com foto */
+        ? '<a class="btn btn-g" href="' +
+          GERADOR_URL +
+          "?p=" +
+          encodeURIComponent(p.c) +
+          '" target="_blank" rel="noopener">' +
+          ic("arte") +
+          "Criar arte</a>"
+        : "") +
       '<a class="btn btn-g" href="' +
       esc(waUrl(oneMsg(p), "")) +
       '" target="_blank" rel="noopener" data-act="waone" data-c="' +
