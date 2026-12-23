@@ -2,7 +2,7 @@
 
 Catálogo online de produtos da ILUMI: busca, fotos, certificados INMETRO, ficha técnica em PDF, seleção de produtos com envio pelo WhatsApp, treinamento, catálogo em PDF e produtos de marketing, mais um painel administrativo para editar tudo.
 
-**Gerador de Artes:** o botão "Criar arte" do produto e o item do menu abrem https://ilumibrasil.github.io/gerador-de-arte/ (repositório `gerador-de-arte`), que lê o `index.html` daqui: o bloco `window.__BP_GZ` precisa continuar nesse formato. O endereço está em `GERADOR_URL`, no `app.js`.
+**Gerador de Artes:** é a tela `#/gerador` (`#/gerador?p=CODIGO` abre em um produto), na seção "Gerador de Artes" do `app.js`. Fica abaixo do menu, em um Shadow DOM com HTML e CSS próprios no mesmo trecho, e lê `D` da memória. O endereço antigo (https://ilumibrasil.github.io/gerador-de-arte/, repositório `gerador-de-arte`) lê o `index.html` daqui: enquanto existir, o bloco `window.__BP_GZ` precisa continuar nesse formato.
 
 **Publicado pelo GitHub Pages:** o `index.html` na raiz deste repositório É o site. Qualquer commit nele entra no ar em 1 a 2 minutos.
 
@@ -82,6 +82,7 @@ Formato do `index.html` gerado (as `id` são obrigatórias, o próprio app as l�
 | `#/treinamento` | Treinamento (PowerPoint) | `renderTreinoView()` |
 | `#/marketing` | Catálogo de Produtos PDF | `renderMarketing()` |
 | `#/mktprod` | Produtos de Marketing (vitrine) | `renderMktProd()` |
+| `#/gerador` | Gerador de Artes (`p` produto da arte) | `geradorAbrir()` |
 | `#/admin?tab=…` | Painel administrativo | `renderAdmin()` |
 
 ### Mapa do `app.js` (linhas aproximadas)
@@ -192,7 +193,7 @@ Carregadas sob demanda, por CDN, só quando a função é usada:
 | qrcode-generator 1.4.4 (cdnjs) | QR Codes da ficha |
 | SheetJS xlsx 0.18.5 (cdnjs) | exportar e importar Excel |
 | JSZip 3.10.1 (cdnjs / jsdelivr) | ler PowerPoint do treinamento e baixar vários arquivos |
-| Google Fonts (Montserrat) | fonte do site; as fontes do PDF estão embutidas em `FONTS_GZ` |
+| Google Fonts (Montserrat) | fonte do site e das artes; as fontes do PDF estão embutidas em `FONTS_GZ` |
 
 Navegadores suportados: Chrome, Edge, Safari e Firefox atuais (precisa de `CompressionStream`/`DecompressionStream`).
 
@@ -205,6 +206,7 @@ Navegadores suportados: Chrome, Edge, Safari e Firefox atuais (precisa de `Compr
 | `bp_stats` | localStorage | popularidade (produtos mais vistos), usada em "Mais procurados" |
 | `bp_trs` | localStorage | preferências do gerador de treinamento (painel) |
 | `bp_ghtok` | localStorage | chave do GitHub do painel (só no computador de quem salvou) |
+| `ilumi-gerador-rep`, `-estado`, `-historico` | localStorage | Gerador de Artes: contato do representante, arte em edição e histórico |
 | `bp_admin` | sessionStorage | usuário logado no painel |
 | `bp_after` | sessionStorage | mensagem a mostrar depois de recarregar após publicar |
 
