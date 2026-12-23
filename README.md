@@ -2,6 +2,8 @@
 
 Catálogo online de produtos da ILUMI: busca, fotos, certificados INMETRO, ficha técnica em PDF, seleção de produtos com envio pelo WhatsApp, treinamento, catálogo em PDF e produtos de marketing, mais um painel administrativo para editar tudo.
 
+**Gerador de Artes:** o botão "Criar arte" do produto e o item do menu abrem https://ilumibrasil.github.io/gerador-de-arte/ (repositório `gerador-de-arte`), que lê o `index.html` daqui: o bloco `window.__BP_GZ` precisa continuar nesse formato. O endereço está em `GERADOR_URL`, no `app.js`.
+
 **Publicado pelo GitHub Pages:** o `index.html` na raiz deste repositório É o site. Qualquer commit nele entra no ar em 1 a 2 minutos.
 
 O site é **um arquivo único** (CSS, dados e JavaScript dentro do `index.html`). Em `src/` cada parte está separada e formatada, e `ferramentas/montar.py` monta de novo o arquivo único.
