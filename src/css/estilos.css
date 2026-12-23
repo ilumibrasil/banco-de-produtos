@@ -2644,7 +2644,6 @@ details.spg .fgrid {
   }
 }
 @media (max-width: 640px) {
-  .admicon[href*="gerador-de-arte"],
   .admicon[href="#/admin"] {
     display: none;
   }
@@ -4766,4 +4765,21 @@ html body .achar-box h2 {
   .hb .hs-dot { width: 14px; }
   .hb .hs-dot[aria-current] { width: 24px; }
   .hb .hs-pausa { flex: none; }
+}
+
+/* ===== aba Gerador de Artes (o conteúdo dela tem estilos próprios, no app.js) ===== */
+body.v-gerador .tsearch {
+  visibility: hidden;
+}
+.admicon[aria-current="page"] {
+  background: #b2de26;
+  border-color: #b2de26;
+  color: #062816;
+}
+/* no celular, a busca em uso ocupa o lugar dos atalhos */
+@media (max-width: 640px) {
+  .tsearch:has(input:focus) ~ .admicon,
+  .tsearch:has(input:not(:placeholder-shown)) ~ .admicon {
+    display: none;
+  }
 }
