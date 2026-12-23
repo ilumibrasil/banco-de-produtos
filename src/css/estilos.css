@@ -2619,7 +2619,7 @@ details.spg .fgrid {
     display: none;
   }
 }
-@media (max-width: 1320px) {
+@media (min-width: 1px) {
   .top nav a.adm {
     font-size: 0;
     gap: 0;
@@ -2644,6 +2644,7 @@ details.spg .fgrid {
   }
 }
 @media (max-width: 640px) {
+  .admicon[href*="gerador-de-arte"],
   .admicon[href="#/admin"] {
     display: none;
   }
@@ -2739,6 +2740,25 @@ details.spg .fgrid {
 }
 .hms.n2 {
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+}
+@media (min-width: 761px) {
+  .hms.n4 {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+  .hms.n4 .hm-big {
+    grid-row: 1/4;
+  }
+}
+.hm-img.sq.hm-arte {
+  display: grid;
+  place-items: center;
+  background: #062816;
+  border: 0;
+  color: #b2de26;
+}
+.hm-arte .i {
+  width: 46%;
+  height: 46%;
 }
 .hm {
   display: flex;
